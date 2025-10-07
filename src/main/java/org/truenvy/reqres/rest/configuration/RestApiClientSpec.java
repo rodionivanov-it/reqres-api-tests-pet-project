@@ -37,6 +37,7 @@ public abstract class RestApiClientSpec {
                 .setBaseUri(projectConfig.baseUri())
                 .setBasePath(projectConfig.basePath())
                 .setContentType(ContentType.JSON)
+                .addHeader("x-api-key", "reqres-free-v1")
                 .build();
     }
 
