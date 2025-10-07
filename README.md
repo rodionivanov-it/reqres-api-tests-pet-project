@@ -79,5 +79,5 @@ docker build -t reqres-api-tests .
 Run the docker container based on the built image
 
 ```
-docker run -it --rm -p 8080:8080 reqres-api-tests
+docker run -it --rm -p 8080:80 reqres-api-tests
 ```
