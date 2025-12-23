@@ -6,7 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.truenvy.reqres.configs.ConfigProvider;
 import org.truenvy.reqres.configs.ReqresUrlConfig;
 import org.truenvy.reqres.rest.configuration.RestApiClientSpec;
-import org.truenvy.reqres.rest.models.requests.users.UserRequest;
+import org.truenvy.reqres.rest.models.requests.users.RequestUser;
 
 /**
  * ReqresApiClient provides methods to interact with the Reqres API.
@@ -38,7 +38,7 @@ public class ReqresApiClient extends RestApiClientSpec {
     }
 
     @Step("POST :: Create user: {body}")
-    public Response createUser(UserRequest body) {
+    public Response createUser(RequestUser body) {
         log.info("POST :: Create user: {}", body);
         if (body == null) {
             return getRequestSpec().post(reqresUrlConfig.users());
@@ -47,13 +47,13 @@ public class ReqresApiClient extends RestApiClientSpec {
     }
 
     @Step("PUT :: Update user: {body}")
-    public Response putUpdateUser(UserRequest body) {
+    public Response putUpdateUser(RequestUser body) {
         log.info("PUT :: Update user: {}", body);
         return getRequestSpec().body(body).put(reqresUrlConfig.users());
     }
 
     @Step("PATCH :: Update user: {body}")
-    public Response patchUpdateUser(UserRequest body) {
+    public Response patchUpdateUser(RequestUser body) {
         log.info("PATCH :: Update user: {}", body);
         return getRequestSpec().body(body).patch(reqresUrlConfig.users());
     }

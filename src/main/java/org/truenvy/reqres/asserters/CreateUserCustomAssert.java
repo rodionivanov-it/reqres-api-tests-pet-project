@@ -4,7 +4,7 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.assertj.core.api.AbstractAssert;
-import org.truenvy.reqres.rest.models.requests.users.UserRequest;
+import org.truenvy.reqres.rest.models.requests.users.RequestUser;
 import org.truenvy.reqres.rest.models.responses.users.UserUpdateResponse;
 
 import java.util.Objects;
@@ -36,16 +36,16 @@ public class CreateUserCustomAssert extends AbstractAssert<CreateUserCustomAsser
     }
 
     @Step("Assert that API response should have user data: {userRequest}")
-    public CreateUserCustomAssert hasUserData(UserRequest userRequest) {
-        log.info("Assert that API response should have user data: {}", userRequest);
+    public CreateUserCustomAssert hasUserData(RequestUser requestUser) {
+        log.info("Assert that API response should have user data: {}", requestUser);
         isNotNull();
         var userResponse = actual.as(UserUpdateResponse.class);
         if (
-                !Objects.equals(userRequest.name(), userResponse.name()) &&
-                !Objects.equals(userRequest.job(), userResponse.job())
+                !Objects.equals(requestUser.getName(), userResponse.name()) &&
+                        !Objects.equals(requestUser.getJob(), userResponse.job())
         ) {
-            failWithMessage("Expected name <%s> but was <%s>", userRequest.name(), userResponse.name());
-            failWithMessage("Expected job <%s> but was <%s>", userRequest.job(), userResponse.job());
+            failWithMessage("Expected name <%s> but was <%s>", requestUser.getName(), userResponse.name());
+            failWithMessage("Expected job <%s> but was <%s>", requestUser.getJob(), userResponse.job());
         }
         return this;
     }

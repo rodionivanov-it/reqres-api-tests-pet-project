@@ -1,4 +1,4 @@
-package org.truenvy.reqres.base;
+package org.truenvy.reqres.api.base;
 
 import org.truenvy.reqres.rest.api.ReqresApiClient;
 
